@@ -5,23 +5,6 @@ import { useTheme } from "./ThemeContext";
 
 const skillCategories = [
   {
-    id: "llm",
-    name: "LLM & Agents",
-    shortName: "LLMs",
-    icon: Brain,
-    color: "from-cyan-500 via-indigo-500 to-fuchsia-500",
-    skills: [
-      { name: "LangGraph & Multi-Agent Systems", level: 92 },
-      { name: "OpenAI & Gemini APIs", level: 94 },
-      { name: "Claude & Qwen (Local LLMs)", level: 90 },
-      { name: "RAG & FAISS Vector Search", level: 92 },
-      { name: "LLM Evaluation & Rubrics", level: 88 },
-      { name: "Structured Outputs & Prompts", level: 92 },
-      { name: "Human-in-the-Loop Workflows", level: 89 },
-      { name: "Whisper Audio Transcription", level: 85 },
-    ],
-  },
-  {
     id: "languages",
     name: "Languages",
     shortName: "Code",
@@ -59,11 +42,52 @@ const skillCategories = [
     icon: Cpu,
     color: "from-violet-500 to-purple-500",
     skills: [
-      { name: "scikit-learn", level: 92 },
-      { name: "XGBoost / LightGBM / CatBoost", level: 89 },
-      { name: "Optuna Hyperparameter Tuning", level: 85 },
-      { name: "OpenCV & YOLOv11", level: 86 },
-      { name: "Feature Engineering", level: 91 },
+      {
+        name: "Supervised Learning",
+        level: 92,
+        subSkills: [
+          "Linear Regression",
+          "Logistic Regression",
+          "KNN",
+          "Decision Tree",
+          "Random Forest",
+          "XGBoost",
+          "LightGBM",
+          "CatBoost",
+        ],
+      },
+      {
+        name: "Unsupervised Learning",
+        level: 86,
+        subSkills: ["K-Means Clustering", "Hierarchical Clustering", "DBSCAN", "PCA", "Anomaly Detection"],
+      },
+      {
+        name: "Deep Learning & Computer Vision",
+        level: 88,
+        subSkills: ["CNN", "RNN", "TensorFlow", "OpenCV", "YOLO"],
+      },
+      {
+        name: "Scikit-learn & Feature Engineering",
+        level: 92,
+        subSkills: ["Scikit-learn", "Optuna Tuning", "Cross-Validation", "Feature Engineering"],
+      },
+    ],
+  },
+  {
+    id: "llm",
+    name: "LLM & Agents",
+    shortName: "LLMs",
+    icon: Brain,
+    color: "from-cyan-500 via-indigo-500 to-fuchsia-500",
+    skills: [
+      { name: "LangGraph & Multi-Agent Systems", level: 92 },
+      { name: "OpenAI & Gemini APIs", level: 94 },
+      { name: "Claude & Qwen (Local LLMs)", level: 90 },
+      { name: "RAG & FAISS Vector Search", level: 92 },
+      { name: "LLM Evaluation & Rubrics", level: 88 },
+      { name: "Structured Outputs & Prompts", level: 92 },
+      { name: "Human-in-the-Loop Workflows", level: 89 },
+      { name: "Whisper Audio Transcription", level: 85 },
     ],
   },
   {
@@ -73,12 +97,9 @@ const skillCategories = [
     icon: Wrench,
     color: "from-amber-500 to-orange-500",
     skills: [
-      { name: "Docker", level: 86 },
       { name: "Git & GitHub", level: 92 },
+      { name: "Docker", level: 86 },
       { name: "CI/CD Pipelines", level: 85 },
-      { name: "Jest / Vitest / BDD", level: 88 },
-      { name: "Electron & Remotion", level: 84 },
-      { name: "FFmpeg Media Processing", level: 82 },
     ],
   },
 ];
@@ -95,7 +116,7 @@ const extraSkillNotes = {
 
 export default function Skills() {
   const { theme } = useTheme();
-  const [activeCategory, setActiveCategory] = useState("llm");
+  const [activeCategory, setActiveCategory] = useState("languages");
   const [selectedExtra, setSelectedExtra] = useState(null);
 
   const currentCategory = skillCategories.find((c) => c.id === activeCategory);
@@ -196,6 +217,18 @@ export default function Skills() {
                     className={`h-full rounded-full bg-gradient-to-r ${currentCategory.color}`}
                   />
                 </div>
+                {skill.subSkills && (
+                  <div className="flex flex-wrap gap-1.5 mt-3">
+                    {skill.subSkills.map((sub) => (
+                      <span
+                        key={sub}
+                        className="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/10 text-xs text-slate-300"
+                      >
+                        {sub}
+                      </span>
+                    ))}
+                  </div>
+                )}
               </motion.div>
             ))}
           </div>
